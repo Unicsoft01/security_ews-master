@@ -509,7 +509,7 @@ This approach is particularly important because the three risk categories must b
 
 The final model selected for deployment is:
 
-> ## **Random Forest Classifier**
+> ## **Decision Tree Classifier**
 
 The deployed model is stored at:
 
@@ -588,7 +588,7 @@ Historical Security Data
 State-Week Features
           │
           ▼
-Selected Random Forest Model
+Selected Decision Tree Model
           │
           ▼
 Next-Week Prediction

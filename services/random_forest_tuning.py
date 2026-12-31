@@ -217,7 +217,8 @@ def save_random_forest_model(
     # Save trained model
     joblib.dump(
         best_model,
-        MODEL_PATH
+        MODEL_PATH,
+        compress=3
     )
 
     # Prepare metadata

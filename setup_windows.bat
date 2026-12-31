@@ -157,7 +157,7 @@ echo   WINDOWS SETUP COMPLETED
 echo ============================================================
 echo.
 echo Python environment: READY
-echo Dependencies:       INSTALLED
+echo Dependencies:       INSTALLED!
 echo.
 echo NEXT STEP:
 echo Double-click run_setup_check.bat

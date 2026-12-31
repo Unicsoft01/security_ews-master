@@ -111,7 +111,7 @@ st.sidebar.caption(
 
 
 # --------------------------------------------------
-# NAVIGATION OPTIONS
+# NAVIGATION OPTIONS ON THE SIDE BAR
 # --------------------------------------------------
 
 navigation_options = [

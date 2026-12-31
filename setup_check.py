@@ -33,7 +33,6 @@ SQL_BACKUP = ROOT / "database" / "setup" / "security_ews.sql"
 SELECTED_MODEL = ROOT / "models" / "selected_model.pkl"
 SELECTED_METADATA = ROOT / "models" / "selected_model_metadata.json"
 FEATURE_DATA = ROOT / "data" / "processed" / "acled_nigeria_state_week_features.csv"
-RAW_DATA = ROOT / "data" / "raw" / "Africa_aggregated_data_up_to_week_of-2026-08-08.xlsx"
 APP_FILE = ROOT / "app.py"
 
 EXPECTED_DATABASE = "security_ews"
@@ -168,6 +167,11 @@ def check_python() -> None:
 def check_project_files() -> None:
     section("2. REQUIRED PROJECT FILES")
 
+    raw_data = ROOT / read_env_file(ENV_FILE).get(
+        "RAW_DATA_PATH",
+        "data/raw/Africa_aggregated_data_up_to_week_of-2026-12-12_0.xlsx",
+    )
+
     required = [
         (APP_FILE, "Streamlit application"),
         (REQUIREMENTS_FILE, "Python requirements"),
@@ -176,7 +180,7 @@ def check_project_files() -> None:
         (SELECTED_MODEL, "Selected machine-learning model"),
         (SELECTED_METADATA, "Selected-model metadata"),
         (FEATURE_DATA, "State-week feature dataset"),
-        (RAW_DATA, "Raw ACLED dataset"),
+        (raw_data, "Raw ACLED dataset"),
     ]
 
     for path, description in required:

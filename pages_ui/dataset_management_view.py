@@ -3,6 +3,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from config.settings import RAW_DATA_PATH
+
 from utils.ui_theme import (
     figures,
     page_header,
@@ -17,13 +19,9 @@ from utils.ui_theme import (
 
 ROOT = Path(__file__).resolve().parent.parent
 
-RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 
-RAW_DATA = (
-    RAW_DIR
-    / "Africa_aggregated_data_up_to_week_of-2026-08-08.xlsx"
-)
+RAW_DATA = ROOT / RAW_DATA_PATH
 
 PROCESSED_FILES = {
     "Nigeria Raw Data": (

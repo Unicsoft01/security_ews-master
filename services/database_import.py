@@ -2,6 +2,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from config.settings import RAW_DATA_PATH
+
 from database.connection import (
     SessionLocal
 )
@@ -23,9 +25,7 @@ from services.preprocessing import (
 )
 
 
-SOURCE_FILE_NAME = (
-    "Africa_aggregated_data_up_to_week_of-2026-08-08.xlsx"
-)
+SOURCE_FILE_NAME = Path(RAW_DATA_PATH).name
 
 
 def none_if_nan(value):

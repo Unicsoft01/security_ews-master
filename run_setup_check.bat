@@ -6,7 +6,7 @@ cd /d "%~dp0"
 
 echo ============================================================
 echo   AI-ASSISTED EARLY WARNING SYSTEM
-echo   AUTOMATIC SETUP CHECK
+echo   AUTOMATIC SETUP CHECK 
 echo ============================================================
 echo.
 

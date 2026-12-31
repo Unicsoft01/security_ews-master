@@ -3,11 +3,11 @@ from dotenv import load_dotenv
 
 # Define the start and end dates for the model's data range
 MODEL_START_DATE = "2015-01-01"
-MODEL_END_DATE = "2026-08-08"
+MODEL_END_DATE = "2026-12-12"
 
 # Define the start and end dates for training and testing datasets
-TRAIN_END_DATE = "2024-12-31"
-TEST_START_DATE = "2025-01-01"
+TRAIN_END_DATE = "2025-12-31"
+TEST_START_DATE = "2026-01-01"
 
 load_dotenv()
 
@@ -24,7 +24,7 @@ DB_PASSWORD = os.getenv("DB_PASSWORD")
 
 RAW_DATA_PATH = os.getenv(
     "RAW_DATA_PATH",
-    "data/raw/Africa_aggregated_data_up_to_week_of-2026-08-08.xlsx"
+    "data/raw/Africa_aggregated_data_up_to_week_of-2026-12-12_0.xlsx"
 )
 
 DATABASE_URL = (

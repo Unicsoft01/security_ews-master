@@ -7,6 +7,7 @@ from database.connection import (
 from database.models import (
     Alert,
     Location,
+    RiskAssessment,
     SecurityIncident,
 )
 
@@ -60,15 +61,34 @@ def get_dashboard_summary():
             or 0
         )
 
+        # Count the latest forecast only, as the Alerts page does.
+        # Alerts from earlier forecasts stay in the database.
+        latest_forecast = (
+            db.query(
+                func.max(
+                    RiskAssessment.forecast_week
+                )
+            )
+            .scalar()
+        )
+
         active_alerts = (
             db.query(
                 func.count(
                     Alert.alert_id
                 )
             )
+            .join(
+                RiskAssessment,
+                Alert.assessment_id
+                == RiskAssessment.assessment_id
+            )
             .filter(
                 Alert.status
-                == "active"
+                == "active",
+
+                RiskAssessment.forecast_week
+                == latest_forecast
             )
             .scalar()
             or 0
